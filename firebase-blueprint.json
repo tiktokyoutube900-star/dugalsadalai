@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and language preferences for Dugaal Sadaali AI.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name (1 to 80 characters)."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address (PII, owner-only)."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["so", "en"],
+          "description": "Preferred UI and default reply language code."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A saved multi-turn AI conversation thread belonging to a single user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short conversation title (1 to 100 characters)."
+        },
+        "topic": {
+          "type": "string",
+          "enum": ["general", "education", "football"],
+          "description": "Topic specialization mode."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["so", "en"],
+          "description": "Primary language code for this conversation."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Short preview snippet of the latest message (0 to 240 characters)."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of persisted messages in this conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": ["userId", "title", "topic", "language", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual user or model message within a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Author role of the chat message."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body text (1 to 12000 characters)."
+        },
+        "topic": {
+          "type": "string",
+          "enum": ["general", "education", "football"],
+          "description": "Active topic when the message was sent."
+        },
+        "hasImage": {
+          "type": "boolean",
+          "description": "Optional flag indicating the user attached an image when asking Gemini."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        }
+      },
+      "required": ["userId", "role", "text", "topic", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and preferred language."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Owner-only saved AI conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Owner-only messages within a conversation thread."
+    }
+  }
+}

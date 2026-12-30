@@ -1,0 +1,6 @@
+{
+  "name": "Dugaal Sadaali AI",
+  "description": "Caqli Soomaaliyeed, Jawaab Casri ah! Somali and English AI chatbot for education, general knowledge, and football analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
